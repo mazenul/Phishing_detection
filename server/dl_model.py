@@ -13,7 +13,7 @@ import torch
 import torch.nn as nn
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-_ROOT       = Path(__file__).parent.parent          # folder_final try/
+_ROOT       = Path(__file__).parent.parent          # repository root
 _VOCAB_PATH = _ROOT / "DL" / "vocab.json"
 _MODEL_PATH = _ROOT / "DL" / "best_model.pt"
 

@@ -1,7 +1,7 @@
 // SurfShield — Background Service Worker
 // • Auto-detects URL on every tab navigation
 // • Right-click context menu: "Check link with SurfShield"
-// • Shows Chrome notification with result (no page visit needed)
+// • Shows the result as a message on the page (no visit to the link needed)
 
 const API_URL = "http://127.0.0.1:8000/predict";
 

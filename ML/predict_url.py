@@ -8,6 +8,9 @@ warnings.filterwarnings("ignore")
 
 import pandas as pd
 import joblib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 try:
     import requests
@@ -384,7 +387,7 @@ def main():
         print("      pip install beautifulsoup4\n")
 
     print("\n  Loading model ...")
-    model = joblib.load("lightgbm_model.pkl")
+    model = joblib.load(HERE / "lightgbm_model.pkl")
     print("  Model loaded.\n")
     print("  Type a URL to check. Type 'quit' to exit.")
 

@@ -7,6 +7,9 @@ from sklearn.metrics import (
     f1_score, roc_auc_score, confusion_matrix, classification_report
 )
 import warnings
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 warnings.filterwarnings("ignore")
 
 SEP = "=" * 65
@@ -17,7 +20,7 @@ print(SEP)
 
 # ── 1. Load dataset ──────────────────────────────────────────────────────────
 print("\n[1] DATASET")
-df = pd.read_csv("ml_balanced.csv")
+df = pd.read_csv(HERE / "ml_balanced.csv")
 X = df.drop(columns=["label"])
 y = df["label"]
 
@@ -30,7 +33,7 @@ print(f"  -1 values (flag): {(X == -1).sum().sum():,}  (used as missing indicato
 
 # ── 2. Load saved model ──────────────────────────────────────────────────────
 print("\n[2] SAVED MODEL (lightgbm_model.pkl)")
-model = joblib.load("lightgbm_model.pkl")
+model = joblib.load(HERE / "lightgbm_model.pkl")
 params = model.get_params()
 print(f"  Type            : {type(model).__name__}")
 print(f"  n_estimators    : {params['n_estimators']}")
