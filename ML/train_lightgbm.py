@@ -4,6 +4,9 @@ import joblib
 import time
 from lightgbm import LGBMClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 SEP = "=" * 60
 
@@ -12,7 +15,7 @@ print(SEP)
 print("  LightGBM — Full Dataset Training")
 print(SEP)
 
-df = pd.read_csv("ml_balanced.csv")
+df = pd.read_csv(HERE / "ml_balanced.csv")
 X = df.drop(columns=["label"])
 y = df["label"]
 
@@ -63,6 +66,6 @@ for rank, (feat, imp) in enumerate(top10.items(), 1):
     print(f"    {rank:>2}. {feat:<35} {imp}")
 
 # ── Save model ────────────────────────────────────────────────
-joblib.dump(model, "lightgbm_model.pkl")
+joblib.dump(model, HERE / "lightgbm_model.pkl")
 print(f"\n  Model saved -> lightgbm_model.pkl")
 print(SEP)

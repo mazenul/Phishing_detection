@@ -5,7 +5,6 @@
 ================================================================================
 
 Last updated : 2026-04-25
-Project root : C:\Users\imaze\Desktop\folder_final try\
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -30,14 +29,13 @@ Both modes call the same backend API endpoint and use the same fusion logic.
  2. COMPLETE DIRECTORY STRUCTURE
 ────────────────────────────────────────────────────────────────────────────────
 
-folder_final try\
+Phishing_detection\
 │
 ├── DL\                              Deep Learning model files
 │   ├── phishing_transformer.py      Original training script (reference only)
 │   ├── best_model.pt                Saved Transformer weights (383 KB, PyTorch)
 │   ├── vocab.json                   Character vocabulary mapping (174 chars)
-│   ├── url_dataset_cleaned.csv      Training dataset (450k URLs, 33 MB)
-│   └── training_curves.png          Training visualization (accuracy/loss/AUC)
+│   └── url_dataset_cleaned.csv      Training dataset (450k URLs, 33 MB)
 │
 ├── ML\                              Machine Learning model files
 │   ├── train_lightgbm.py            Original training script (reference only)
@@ -45,9 +43,7 @@ folder_final try\
 │   ├── analyze_model.py             Model diagnostics script
 │   ├── kfold_verification.py        Cross-validation script
 │   ├── lightgbm_model.pkl           Saved LightGBM model (2.5 MB, joblib)
-│   ├── ml_balanced.csv              Training dataset (208k URLs x 49 features)
-│   ├── report.txt                   Original model documentation
-│   └── details.txt                  Empty placeholder file
+│   └── ml_balanced.csv              Training dataset (208k URLs x 49 features)
 │
 ├── server\                          FastAPI backend server
 │   ├── main.py                      API server — entry point
@@ -70,7 +66,7 @@ folder_final try\
 │       ├── unsafe_48.png            Red circle icon (unsafe verdict)
 │       └── loading_48.png           Gray circle icon (loading / error state)
 │
-└── extension_report.txt             This file
+└── docs\                            This report, the LightGBM report and images
 
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -370,14 +366,14 @@ generate_icons.py:
 ────────────────────────────────────────────────────────────────────────────────
 
 Step 1 — Install Python dependencies (one time only):
-  cd "folder_final try\server"
+  cd server
   pip install -r requirements.txt
 
 Step 2 — Generate extension icons (one time only):
-  python "folder_final try\extension\icons\generate_icons.py"
+  python extension\icons\generate_icons.py
 
 Step 3 — Start the server:
-  Double-click: folder_final try\server\start_server.bat
+  Double-click: server\start_server.bat
   Server will print: "Both models ready. Listening on http://127.0.0.1:8000"
   Keep this window open while using the extension.
 
@@ -385,7 +381,7 @@ Step 4 — Load the extension in Chrome:
   1. Open chrome://extensions/
   2. Enable Developer mode (toggle top-right)
   3. Click "Load unpacked"
-  4. Select the folder: folder_final try\extension\
+  4. Select the folder: extension\
   5. SurfShield appears in the toolbar.
 
 Step 5 — Use it:

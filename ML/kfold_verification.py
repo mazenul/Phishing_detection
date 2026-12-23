@@ -9,11 +9,14 @@ from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
 import warnings
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 warnings.filterwarnings("ignore")
 
 RANDOM_STATE = 42
 N_FOLDS = 5
-CSV_PATH = "ml_balanced.csv"  # Update with your actual path to the dataset
+CSV_PATH = HERE / "ml_balanced.csv"
 
 # ---------------------------------------------------------------------------
 # Load & shuffle

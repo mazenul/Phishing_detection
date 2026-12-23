@@ -25,8 +25,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # ------------------------------------------------------------------ config ---
-DATA_PATH  = r"C:\Users\imaze\Desktop\Model traing DeepLearning using another dataset\cleaned work\url_dataset_cleaned.csv"
-SAVE_DIR   = r"C:\Users\imaze\Desktop\Model traing DeepLearning using another dataset\cleaned work"
+# Paths are relative to this file, so the script runs from any folder.
+SAVE_DIR   = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH  = os.path.join(SAVE_DIR, "url_dataset_cleaned.csv")
 
 MAX_LEN    = 200
 EMBED_DIM  = 64
